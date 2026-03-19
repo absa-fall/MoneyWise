@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.chart.*?>
+
+<VBox prefWidth="900" prefHeight="650"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.moneywise.controller.DashboardController"
+      style="-fx-padding: 20; -fx-spacing: 15;">
+
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Text text="Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <Button text="+ Ajouter une transaction" onAction="#handleAjouter"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Deconnexion" onAction="#handleDeconnexion"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+    </HBox>
+
+    <Label fx:id="totalBalanceLabel" text="Chargement..."
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2ecc71;"/>
+
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+            <Tab text="Transactions" closable="false">
+                <content>
+                    <TableView fx:id="transactionTable">
+                        <columns>
+                            <TableColumn fx:id="colDesc"    text="Description" prefWidth="200"/>
+                            <TableColumn fx:id="colCat"     text="Categorie"   prefWidth="130"/>
+                            <TableColumn fx:id="colAmount"  text="Montant"     prefWidth="100"/>
+                            <TableColumn fx:id="colType"    text="Type"        prefWidth="90"/>
+                            <TableColumn fx:id="colActions" text="Actions"     prefWidth="200"/>
+                        </columns>
+                    </TableView>
+                </content>
+            </Tab>
+            <Tab text="Graphiques" closable="false">
+                <content>
+                    <HBox spacing="20" style="-fx-padding: 20;">
+                        <PieChart fx:id="pieChart" title="Depenses par categorie" HBox.hgrow="ALWAYS"/>
+                        <BarChart fx:id="barChart" title="Revenus vs Depenses" HBox.hgrow="ALWAYS">
+                            <xAxis><CategoryAxis label="Type"/></xAxis>
+                            <yAxis><NumberAxis label="Montant (FCFA)"/></yAxis>
+                        </BarChart>
+                    </HBox>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
+
+</VBox>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" alignment="CENTER" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.moneywise.controller.AddTransactionController"
+      style="-fx-background-color: white; -fx-padding: 40;">
+
+    <Text text="Nouvelle transaction" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="descriptionField" promptText="Description" style="-fx-pref-height: 40;"/>
+    <TextField fx:id="montantField"     promptText="Montant"     style="-fx-pref-height: 40;"/>
+
+    <ComboBox fx:id="typeCombo" promptText="Type" prefWidth="Infinity" style="-fx-pref-height: 40;"/>
+    <ComboBox fx:id="categorieCombo" promptText="Catégorie" prefWidth="Infinity" style="-fx-pref-height: 40;"/>
+
+    <Label fx:id="messageLabel" text="" style="-fx-text-fill: red;"/>
+
+    <Button text="Enregistrer" onAction="#handleSave" prefWidth="Infinity"
+            style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-height: 45; -fx-background-radius: 10;"/>
+    <Button text="Annuler" onAction="#handleCancel" prefWidth="Infinity"
+            style="-fx-background-color: transparent; -fx-text-fill: #95a5a6; -fx-underline: true;"/>
+
+</VBox>

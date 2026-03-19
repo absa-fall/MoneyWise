@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane prefWidth="900" prefHeight="650"
+           xmlns="http://javafx.com/javafx/8"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.moneywise.controller.RegisterController"
+           style="-fx-background-color: #f4f7f6;">
+
+    <!-- Flèche retour en haut à gauche -->
+    <Button text="&#8592;" onAction="#handleRetourAccueil"
+            style="-fx-background-color: transparent; -fx-font-size: 22px; -fx-cursor: hand; -fx-text-fill: #27ae60;"
+            StackPane.alignment="TOP_LEFT"
+            translateX="15" translateY="15"/>
+
+    <VBox spacing="15" alignment="CENTER" maxWidth="400"
+          style="-fx-background-color: white; -fx-padding: 40; -fx-background-radius: 20;">
+
+        <Text text="Creer un compte" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <TextField fx:id="usernameField" promptText="Nom d'utilisateur" style="-fx-pref-height: 40;"/>
+        <TextField fx:id="emailField"    promptText="Email"             style="-fx-pref-height: 40;"/>
+        <PasswordField fx:id="passwordField" promptText="Mot de passe"  style="-fx-pref-height: 40;"/>
+
+        <Label fx:id="messageLabel" text="" style="-fx-text-fill: red;"/>
+
+        <Button text="S'enregistrer" onAction="#handleRegister" prefWidth="Infinity"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-height: 45; -fx-background-radius: 10;"/>
+        <Button text="Retour a la connexion" onAction="#handleBackToLogin" prefWidth="Infinity"
+                style="-fx-background-color: transparent; -fx-text-fill: #95a5a6; -fx-underline: true;"/>
+
+    </VBox>
+</StackPane>
