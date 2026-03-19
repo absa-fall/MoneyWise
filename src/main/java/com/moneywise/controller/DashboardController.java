@@ -5,7 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.*;
 import javafx.scene.chart.*;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
@@ -20,6 +20,9 @@ import java.sql.*;
 public class DashboardController {
 
     @FXML private Label totalBalanceLabel;
+    @FXML private Label welcomeLabel;
+    @FXML private Label sideUsername;
+    @FXML private Label sideRole;
     @FXML private TableView<Transaction> transactionTable;
     @FXML private TableColumn<Transaction, String> colDesc;
     @FXML private TableColumn<Transaction, String> colCat;
@@ -28,6 +31,8 @@ public class DashboardController {
     @FXML private TableColumn<Transaction, Void>   colActions;
     @FXML private PieChart pieChart;
     @FXML private BarChart<String, Number> barChart;
+    @FXML private VBox sidePanel;
+    @FXML private Pane overlay;
 
     @FXML
     public void initialize() {
@@ -36,12 +41,78 @@ public class DashboardController {
         colAmount.setCellValueFactory(new PropertyValueFactory<>("montant"));
         colType.setCellValueFactory(new PropertyValueFactory<>("type"));
 
+        // Affiche le nom de l'utilisateur
+        welcomeLabel.setText("Bonjour, " + UserSession.getUserName() + " !");
+        sideUsername.setText(UserSession.getUserName());
+
         setupActionsColumn();
         loadTransactions();
         loadBalance();
         loadPieChart();
         loadBarChart();
     }
+
+    // ─── Menu Hamburger ───────────────────────────────────────────────────────
+
+    @FXML
+    private void toggleMenu() {
+        boolean isVisible = sidePanel.isVisible();
+        sidePanel.setVisible(!isVisible);
+        overlay.setVisible(!isVisible);
+    }
+
+    @FXML
+    private void closeMenu() {
+        sidePanel.setVisible(false);
+        overlay.setVisible(false);
+    }
+
+    // ─── Actions du menu ──────────────────────────────────────────────────────
+
+    @FXML
+    private void handleProfil() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Profil");
+        alert.setHeaderText("Informations du profil");
+        alert.setContentText("Nom : " + UserSession.getUserName());
+        alert.showAndWait();
+        closeMenu();
+    }
+
+    @FXML
+    private void handleParametres() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Parametres");
+        alert.setHeaderText("Parametres de l'application");
+        alert.setContentText("Fonctionnalite a venir...");
+        alert.showAndWait();
+        closeMenu();
+    }
+
+    @FXML
+    private void handleHistorique() {
+        closeMenu();
+        // Charge l'onglet transactions
+        loadTransactions();
+    }
+
+    @FXML
+    private void handleAide() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Aide");
+        alert.setHeaderText("MoneyWise - Aide");
+        alert.setContentText(
+            "Comment utiliser MoneyWise :\n\n" +
+            "1. Cliquez sur '+ Ajouter' pour creer une transaction\n" +
+            "2. Utilisez 'Modifier' ou 'Supprimer' dans le tableau\n" +
+            "3. Consultez vos graphiques dans l'onglet Graphiques\n" +
+            "4. Deconnectez-vous avec le bouton Deconnexion"
+        );
+        alert.showAndWait();
+        closeMenu();
+    }
+
+    // ─── Graphique Camembert ──────────────────────────────────────────────────
 
     private void loadPieChart() {
         ObservableList<PieChart.Data> pieData = FXCollections.observableArrayList();
@@ -64,6 +135,8 @@ public class DashboardController {
         pieChart.setLegendVisible(true);
     }
 
+    // ─── Graphique Barres ─────────────────────────────────────────────────────
+
     private void loadBarChart() {
         XYChart.Series<String, Number> series = new XYChart.Series<>();
         series.setName("Montant (FCFA)");
@@ -85,6 +158,8 @@ public class DashboardController {
         barChart.getData().clear();
         barChart.getData().add(series);
     }
+
+    // ─── Colonne Actions ──────────────────────────────────────────────────────
 
     private void setupActionsColumn() {
         colActions.setCellFactory(new Callback<>() {
@@ -116,6 +191,8 @@ public class DashboardController {
         });
     }
 
+    // ─── Supprimer ────────────────────────────────────────────────────────────
+
     private void supprimerTransaction(Transaction t) {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Confirmation");
@@ -140,6 +217,8 @@ public class DashboardController {
         });
     }
 
+    // ─── Modifier ─────────────────────────────────────────────────────────────
+
     private void ouvrirModification(Transaction t, ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/moneywise/view/edit_transaction.fxml"));
@@ -153,6 +232,8 @@ public class DashboardController {
             e.printStackTrace();
         }
     }
+
+    // ─── Charger donnees ──────────────────────────────────────────────────────
 
     private void loadTransactions() {
         ObservableList<Transaction> transactions = FXCollections.observableArrayList();
@@ -195,6 +276,8 @@ public class DashboardController {
         }
     }
 
+    // ─── Navigation ───────────────────────────────────────────────────────────
+
     @FXML
     private void handleAjouter(ActionEvent event) {
         try {
@@ -217,7 +300,7 @@ public class DashboardController {
         confirm.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
-                    UserSession.clearSession(); // ✅ Efface la session
+                    UserSession.clearSession();
                     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                     Parent root = FXMLLoader.load(getClass().getResource("/com/moneywise/view/welcome.fxml"));
                     Platform.runLater(() -> {
