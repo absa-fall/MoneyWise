@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.chart.*?>
+
+<VBox prefWidth="900" prefHeight="650"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.moneywise.controller.AdminDashboardController"
+      style="-fx-padding: 20; -fx-spacing: 15; -fx-background-color: #f4f7f6;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15"
+          style="-fx-background-color: #2c3e50; -fx-padding: 15 20; -fx-background-radius: 10;">
+        <Text text="MoneyWise Admin" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: white;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="adminLabel" text=""
+               style="-fx-text-fill: #2ecc71; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Button text="Deconnexion" onAction="#handleDeconnexion"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+    </HBox>
+
+    <!-- Stats globales -->
+    <HBox spacing="15">
+        <VBox alignment="CENTER" prefWidth="200" prefHeight="80" spacing="5"
+              style="-fx-background-color: #2ecc71; -fx-background-radius: 10; -fx-padding: 15;">
+            <Label fx:id="totalUsersLabel" text="0"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Utilisateurs" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+        </VBox>
+        <VBox alignment="CENTER" prefWidth="200" prefHeight="80" spacing="5"
+              style="-fx-background-color: #3498db; -fx-background-radius: 10; -fx-padding: 15;">
+            <Label fx:id="totalTransactionsLabel" text="0"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Transactions" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+        </VBox>
+        <VBox alignment="CENTER" prefWidth="200" prefHeight="80" spacing="5"
+              style="-fx-background-color: #e74c3c; -fx-background-radius: 10; -fx-padding: 15;">
+            <Label fx:id="totalDepensesLabel" text="0"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Total Depenses (FCFA)" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+        </VBox>
+        <VBox alignment="CENTER" prefWidth="200" prefHeight="80" spacing="5"
+              style="-fx-background-color: #f39c12; -fx-background-radius: 10; -fx-padding: 15;">
+            <Label fx:id="totalRevenusLabel" text="0"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Total Revenus (FCFA)" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Onglets -->
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+
+            <!-- Onglet Utilisateurs -->
+            <Tab text="Utilisateurs" closable="false">
+                <content>
+                    <VBox spacing="10" style="-fx-padding: 10;">
+                        <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colUserId"       text="ID"         prefWidth="50"/>
+                                <TableColumn fx:id="colUsername"     text="Username"   prefWidth="150"/>
+                                <TableColumn fx:id="colEmail"        text="Email"      prefWidth="200"/>
+                                <TableColumn fx:id="colRole"         text="Role"       prefWidth="80"/>
+                                <TableColumn fx:id="colNbTrans"      text="Transactions" prefWidth="100"/>
+                                <TableColumn fx:id="colUserActions"  text="Actions"    prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- Onglet Toutes les transactions -->
+            <Tab text="Toutes les transactions" closable="false">
+                <content>
+                    <TableView fx:id="allTransactionsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colTransId"    text="ID"          prefWidth="50"/>
+                            <TableColumn fx:id="colTransUser"  text="Utilisateur" prefWidth="120"/>
+                            <TableColumn fx:id="colTransDesc"  text="Description" prefWidth="180"/>
+                            <TableColumn fx:id="colTransMont"  text="Montant"     prefWidth="100"/>
+                            <TableColumn fx:id="colTransType"  text="Type"        prefWidth="80"/>
+                            <TableColumn fx:id="colTransCat"   text="Categorie"   prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </content>
+            </Tab>
+
+            <!-- Onglet Statistiques -->
+            <Tab text="Statistiques" closable="false">
+                <content>
+                    <HBox spacing="20" style="-fx-padding: 20;">
+                        <PieChart fx:id="adminPieChart"
+                                  title="Depenses par categorie (global)"
+                                  HBox.hgrow="ALWAYS"/>
+                        <BarChart fx:id="adminBarChart"
+                                  title="Transactions par utilisateur"
+                                  HBox.hgrow="ALWAYS">
+                            <xAxis><CategoryAxis label="Utilisateur"/></xAxis>
+                            <yAxis><NumberAxis label="Nombre"/></yAxis>
+                        </BarChart>
+                    </HBox>
+                </content>
+            </Tab>
+
+        </tabs>
+    </TabPane>
+
+</VBox>

@@ -16,7 +16,8 @@ public class DatabaseConnection {
                          "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                          "username TEXT UNIQUE, " +
                          "email TEXT UNIQUE, " +
-                         "password TEXT)");
+                         "password TEXT, " +
+                         "role TEXT DEFAULT 'user')");
 
             stmt.execute("CREATE TABLE IF NOT EXISTS TRANSACTION_APP (" +
                          "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -27,14 +28,22 @@ public class DatabaseConnection {
                          "categorie TEXT, " +
                          "FOREIGN KEY(user_id) REFERENCES USERS(id))");
 
-            // Migrations si colonnes manquantes
-            try {
-                stmt.execute("ALTER TABLE USERS ADD COLUMN email TEXT UNIQUE");
+            // Migrations
+            try { stmt.execute("ALTER TABLE USERS ADD COLUMN email TEXT UNIQUE");
             } catch (SQLException e) { /* deja presente */ }
 
-            try {
-                stmt.execute("ALTER TABLE TRANSACTION_APP ADD COLUMN user_id INTEGER");
+            try { stmt.execute("ALTER TABLE TRANSACTION_APP ADD COLUMN user_id INTEGER");
             } catch (SQLException e) { /* deja presente */ }
+
+            try { stmt.execute("ALTER TABLE USERS ADD COLUMN role TEXT DEFAULT 'user'");
+            } catch (SQLException e) { /* deja presente */ }
+
+            // Crée le compte admin par défaut
+            try {
+                stmt.execute("INSERT INTO USERS(username, email, password, role) " +
+                             "VALUES('admin', 'admin@moneywise.com', 'admin123', 'admin')");
+                System.out.println("Compte admin cree : admin / admin123");
+            } catch (SQLException e) { /* admin deja present */ }
 
         } catch (SQLException e) {
             e.printStackTrace();

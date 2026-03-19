@@ -36,15 +36,22 @@ public class LoginController {
             ResultSet rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                // ✅ Sauvegarde la session avec UserSession
+                // Sauvegarde la session avec le rôle
                 UserSession.setSession(
                     rs.getInt("id"),
                     rs.getString("email"),
-                    rs.getString("username")
+                    rs.getString("username"),
+                    rs.getString("role")
                 );
 
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                Parent root = FXMLLoader.load(getClass().getResource("/com/moneywise/view/dashboard.fxml"));
+
+                // ✅ Redirige selon le rôle
+                String fxml = UserSession.isAdmin()
+                    ? "/com/moneywise/view/admin_dashboard.fxml"
+                    : "/com/moneywise/view/dashboard.fxml";
+
+                Parent root = FXMLLoader.load(getClass().getResource(fxml));
                 Platform.runLater(() -> {
                     stage.setScene(new Scene(root, 900, 650));
                     stage.show();
